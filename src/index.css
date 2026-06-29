@@ -1,0 +1,1374 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cnbc-blue: #003366; /* Or whatever CNBC blue is */
+  --color-cnbc-accent: #00A65A; /* Green accent */
+  --font-sans: "Inter", "Roboto", "Helvetica Neue", "Arial Nova", "Nimbus Sans", Arial, sans-serif;
+}
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  --primary: 222.2 47.4% 11.2%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 222.2 84% 4.9%;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --card: 222.2 84% 4.9%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222.2 84% 4.9%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 210 40% 98%;
+  --primary-foreground: 222.2 47.4% 11.2%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 212.7 26.8% 83.9%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.presentation-mode section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  scroll-snap-align: start;
+}
+
+.presentation-container {
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  height: 100vh;
+}
+
+/* Present mode — polished deck layouts for Zoom */
+.present-mode {
+  /* Tasteful frame: ~3–5vw horizontal, ~2.5–4vh vertical at 1280×720 */
+  --present-inset-x: clamp(1.75rem, 4vw, 3.5rem);
+  --present-inset-y: clamp(1rem, 3vh, 2.5rem);
+  --present-gap: clamp(0.65rem, 1.6vh, 1.1rem);
+  --present-label: clamp(0.85rem, 1.7vh, 1rem);
+  --present-body: clamp(1rem, 2.2vh, 1.25rem);
+  --present-heading: clamp(1.65rem, 4.2vh, 2.5rem);
+  --present-title: clamp(2.25rem, 5.5vh, 3.5rem);
+  --present-img-hero: min(75dvh, 900px);
+  --present-img-xl: min(72dvh, 860px);
+  --present-img-lg: min(65dvh, 780px);
+  --present-img-pair: min(58dvh, 680px);
+  --present-header-block: 2.5rem;
+  --present-stage-h: calc(100dvh - 2 * var(--present-inset-y));
+  --present-img-area-h: calc(var(--present-stage-h) - var(--present-header-block));
+}
+
+.present-mode .slide-shell {
+  padding: var(--present-inset-y) var(--present-inset-x);
+  box-sizing: border-box;
+  flex: 1 1 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.present-mode .slide-shell-stage {
+  container-type: size;
+  container-name: slide-stage;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.present-mode section > .slide-shell {
+  height: 100%;
+  min-height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.present-mode .present-slide {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.present-mode section {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-height: 0;
+  height: 100dvh;
+  max-height: 100dvh;
+}
+
+.present-mode section > div:first-child {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.present-mode section .grid > *,
+.present-mode section .flex > * {
+  min-width: 0;
+}
+
+.present-mode .slide-shell-content {
+  max-width: 100%;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.present-mode .slide-shell-content > .present-slide {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.present-mode .slide-shell-content > .present-slide--image,
+.present-mode .slide-shell-content > .present-slide--text {
+  height: 100%;
+  flex: 1 1 0;
+}
+
+.present-mode .slide-shell-content .grid {
+  width: 100%;
+}
+
+/* Column balance utilities */
+.present-mode .present-split--40-60 {
+  grid-template-columns: 2fr 3fr !important;
+}
+
+.present-mode .present-split--45-55 {
+  grid-template-columns: 9fr 11fr !important;
+}
+
+.present-mode .present-split--35-65 {
+  grid-template-columns: 7fr 13fr !important;
+}
+
+.present-mode .present-split--55-45 {
+  grid-template-columns: 11fr 9fr !important;
+}
+
+/* Image sizing by context */
+.present-mode .present-figure--hero .present-img {
+  max-height: var(--present-img-hero) !important;
+}
+
+.present-mode .present-figure--xl .present-img {
+  max-height: var(--present-img-xl) !important;
+}
+
+.present-mode .present-figure--lg .present-img {
+  max-height: var(--present-img-lg) !important;
+}
+
+.present-mode .present-figure--pair .present-img {
+  max-height: var(--present-img-pair) !important;
+}
+
+.present-mode .present-figure .present-img {
+  width: 100%;
+  object-fit: contain;
+}
+
+.present-mode section figure,
+.present-mode section img {
+  max-width: 100%;
+}
+
+/* Typography */
+.present-mode section h1 {
+  font-size: var(--present-title) !important;
+  line-height: 1.08 !important;
+}
+
+.present-mode section h2.text-sm,
+.present-mode section .text-sm.text-blue-400 {
+  font-size: var(--present-label) !important;
+  margin-bottom: 0.4rem !important;
+  letter-spacing: 0.14em !important;
+}
+
+.present-mode section h3 {
+  font-size: var(--present-heading) !important;
+  line-height: 1.14 !important;
+  margin-bottom: var(--present-gap) !important;
+}
+
+.present-mode section h4 {
+  font-size: clamp(0.95rem, 2vh, 1.15rem) !important;
+  line-height: 1.3 !important;
+}
+
+.present-mode section p,
+.present-mode section li,
+.present-mode section .prose p {
+  font-size: var(--present-body) !important;
+  line-height: 1.45 !important;
+}
+
+.present-mode section .text-xs {
+  font-size: clamp(0.75rem, 1.5vh, 0.9rem) !important;
+}
+
+.present-mode section .text-sm {
+  font-size: clamp(0.9rem, 1.85vh, 1.05rem) !important;
+}
+
+.present-mode section .text-lg,
+.present-mode section .text-xl,
+.present-mode section .prose-lg p {
+  font-size: var(--present-body) !important;
+}
+
+.present-mode section .text-3xl,
+.present-mode section .text-4xl,
+.present-mode section .text-5xl,
+.present-mode section .text-6xl,
+.present-mode section .text-7xl {
+  font-size: var(--present-title) !important;
+}
+
+/* Spacing */
+.present-mode section .gap-16,
+.present-mode section .gap-12 {
+  gap: calc(var(--present-gap) * 1.75) !important;
+}
+
+.present-mode section .gap-8,
+.present-mode section .gap-6,
+.present-mode section .gap-4 {
+  gap: var(--present-gap) !important;
+}
+
+.present-mode section .mb-12,
+.present-mode section .mb-16,
+.present-mode section .mb-10,
+.present-mode section .mb-8,
+.present-mode section .mb-6,
+.present-mode section .mb-4 {
+  margin-bottom: var(--present-gap) !important;
+}
+
+.present-mode section .mt-12,
+.present-mode section .mt-16,
+.present-mode section .mt-10,
+.present-mode section .mt-8,
+.present-mode section .mt-24 {
+  margin-top: var(--present-gap) !important;
+}
+
+.present-mode section .space-y-8 > * + *,
+.present-mode section .space-y-6 > * + *,
+.present-mode section .space-y-4 > * + * {
+  margin-top: var(--present-gap) !important;
+}
+
+.present-mode section .p-8,
+.present-mode section .p-6,
+.present-mode section .p-10 {
+  padding: calc(var(--present-gap) * 1.15) !important;
+}
+
+.present-mode section .py-24,
+.present-mode section .md\:py-32 {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Grids at presentation width */
+.present-mode section .lg\:grid-cols-2,
+.present-mode section .grid.lg\:grid-cols-2,
+.present-mode section .md\:grid-cols-2,
+.present-mode section .sm\:grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.present-mode section .md\:grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+/* --- Per-slide layouts --- */
+
+/* Unified present headers & lead copy */
+.present-mode .present-slide-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.present-mode .present-slide-header--center {
+  text-align: center;
+  align-items: center;
+}
+
+.present-mode .present-slide-header h2 {
+  margin-bottom: 0 !important;
+  font-size: clamp(0.8rem, 1.55vh, 0.95rem) !important;
+}
+
+.present-mode .present-slide-header h3 {
+  margin-bottom: 0 !important;
+  font-size: clamp(1.45rem, 3.4vh, 2.15rem) !important;
+  line-height: 1.12 !important;
+}
+
+.present-mode .present-slide-lead {
+  font-size: clamp(0.88rem, 1.8vh, 1.05rem) !important;
+  line-height: 1.4 !important;
+  color: rgb(161 161 170);
+  margin: 0 !important;
+}
+
+.present-mode .present-figure-caption {
+  display: block !important;
+  font-size: clamp(0.75rem, 1.45vh, 0.88rem) !important;
+  line-height: 1.35 !important;
+  color: rgb(161 161 170);
+  margin-top: 0.35rem !important;
+  padding-left: 0 !important;
+  border: none !important;
+}
+
+/* Hero */
+.present-mode .present-slide-hero {
+  align-items: center;
+}
+
+.present-mode .present-slide-hero--present {
+  align-items: stretch;
+  height: 100%;
+}
+
+.present-mode .present-slide-hero--present .present-slide-hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.present-mode .present-slide-hero-text h1 {
+  font-size: clamp(1.85rem, 4.5vh, 3rem) !important;
+  line-height: 1.08 !important;
+  margin-bottom: 0 !important;
+}
+
+.present-mode .present-slide-hero-image {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.present-mode .present-slide-hero-image .present-figure {
+  flex: 1;
+  min-height: 0;
+}
+
+.present-mode .present-slide-hero-image .present-figure > div {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+}
+
+.present-mode .present-slide-hero-intent {
+  font-size: clamp(0.82rem, 1.65vh, 0.95rem) !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+}
+
+.present-mode .present-slide-hero-meta {
+  gap: calc(var(--present-gap) * 0.5) !important;
+  padding-top: calc(var(--present-gap) * 0.5) !important;
+}
+
+.present-mode .present-slide-hero--present .present-figure--hero .present-img {
+  max-height: min(var(--present-img-hero), calc(66dvh - 1rem)) !important;
+}
+
+.present-mode .present-slide-hero > .relative,
+.present-mode .present-slide-hero > .space-y-8 {
+  min-width: 0;
+}
+
+.present-mode .present-slide-hero .shadow-2xl {
+  box-shadow: none !important;
+}
+
+.present-mode .present-slide-hero .space-y-8 > * + * {
+  margin-top: calc(var(--present-gap) * 1.25) !important;
+}
+
+.present-mode .present-slide-hero .grid.grid-cols-2 {
+  gap: calc(var(--present-gap) * 0.75) !important;
+  padding-top: calc(var(--present-gap) * 0.5) !important;
+}
+
+/* Context: full width + goal cards */
+.present-mode .present-slide-context--present {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  height: 100%;
+  gap: calc(var(--present-gap) * 0.75);
+}
+
+.present-mode .present-slide-context--present .present-slide-context-goals {
+  flex: 1;
+  min-height: 0;
+  align-content: stretch;
+}
+
+.present-mode .present-slide-context-goals > div {
+  padding: calc(var(--present-gap) * 0.85) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.present-mode .present-slide-context-goals h4 {
+  font-size: clamp(0.9rem, 1.85vh, 1.05rem) !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.present-mode .present-slide-context-goals p {
+  font-size: clamp(0.8rem, 1.6vh, 0.92rem) !important;
+  line-height: 1.35 !important;
+}
+
+/* Problem: compact header + readable 3×2 card grid */
+.present-mode .present-slide-problem--present {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  gap: calc(var(--present-gap) * 0.65);
+}
+
+.present-mode .present-slide-problem-header {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.present-mode .present-slide-problem--present .present-slide-header h3 {
+  font-size: clamp(1.35rem, 3.1vh, 2rem) !important;
+}
+
+.present-mode .present-slide-problem-header h2 {
+  margin-bottom: 0 !important;
+  font-size: clamp(0.8rem, 1.55vh, 0.95rem) !important;
+}
+
+.present-mode .present-slide-problem-header h3 {
+  margin-bottom: 0 !important;
+  font-size: clamp(1.45rem, 3.4vh, 2.15rem) !important;
+  line-height: 1.12 !important;
+}
+
+.present-mode .present-slide-problem-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--present-gap) * 0.75);
+}
+
+.present-mode .present-slide-problem-card {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: calc(var(--present-gap) * 0.95);
+  background: rgb(24 24 27);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0.75rem;
+}
+
+.present-mode .present-slide-problem-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.4rem;
+}
+
+.present-mode .present-slide-problem-card-icon {
+  flex-shrink: 0;
+  width: 1.65rem;
+  height: 1.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.4rem;
+  background: rgba(59, 130, 246, 0.12);
+  color: rgb(96 165 250);
+}
+
+.present-mode .present-slide-problem-card h4 {
+  font-size: clamp(0.95rem, 2vh, 1.12rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  color: rgb(250 250 250);
+  margin: 0 !important;
+}
+
+.present-mode .present-slide-problem-card p {
+  font-size: clamp(0.85rem, 1.75vh, 1rem) !important;
+  line-height: 1.4 !important;
+  color: rgb(161 161 170);
+  margin: 0 !important;
+}
+
+/* Role: all bullets visible, compact */
+.present-mode .present-slide-role.grid.lg\:grid-cols-2 {
+  height: 100%;
+  align-items: center;
+}
+
+.present-mode .present-slide-role .flex.items-start.gap-4 {
+  padding: 0.25rem 0 !important;
+  gap: 0.5rem !important;
+}
+
+.present-mode .present-slide-role-list .flex.items-start.gap-4 span {
+  font-size: clamp(0.85rem, 1.75vh, 0.98rem) !important;
+  line-height: 1.35 !important;
+}
+
+.present-mode .present-slide-role .flex.items-start.gap-4 span {
+  font-size: clamp(0.9rem, 1.85vh, 1.05rem) !important;
+}
+
+/* Audit: header + large image pair */
+.present-mode .present-slide-audit {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: calc(var(--present-gap) * 0.5);
+}
+
+.present-mode .present-slide-audit .grid.md\:grid-cols-2 {
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+  margin-top: calc(var(--present-gap) * 0.5) !important;
+}
+
+.present-mode .present-slide-audit-header h3 {
+  margin-bottom: calc(var(--present-gap) * 0.35) !important;
+}
+
+.present-mode .present-slide-audit .present-figure--pair .present-img {
+  max-height: min(var(--present-img-pair), calc(44dvh - 4.5rem)) !important;
+}
+
+.present-mode .present-slide-audit-quote {
+  display: block !important;
+}
+
+/* Taxonomy: text + large diagram */
+.present-mode .present-slide-taxonomy .grid.lg\:grid-cols-12 {
+  grid-template-columns: 5fr 15fr !important;
+}
+
+.present-mode .present-slide-taxonomy-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.2rem 0.65rem;
+}
+
+.present-mode .present-slide-taxonomy-step {
+  gap: 0.4rem !important;
+}
+
+.present-mode .present-slide-taxonomy .lg\:col-span-5,
+.present-mode .present-slide-taxonomy .lg\:col-span-7 {
+  grid-column: auto !important;
+}
+
+.present-mode .present-slide-taxonomy .mt-8.flex.flex-col {
+  display: none !important;
+}
+
+.present-mode .present-slide-taxonomy .lg\:col-span-7 .space-y-8 > * + * {
+  margin-top: 0 !important;
+}
+
+.present-mode .present-slide-taxonomy .present-figure--hero .present-img,
+.present-mode .present-slide-taxonomy .present-figure--xl .present-img {
+  max-height: min(var(--present-img-hero), calc(56dvh - 5rem)) !important;
+}
+
+/* Foundations: header + large side-by-side images */
+.present-mode .present-slide-foundations {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.present-mode .present-slide-foundations > .max-w-3xl h3 {
+  margin-bottom: calc(var(--present-gap) * 0.35) !important;
+  font-size: clamp(1.45rem, 3.4vh, 2.15rem) !important;
+}
+
+.present-mode .present-slide-foundations .grid.md\:grid-cols-2 {
+  flex: 1;
+  min-height: 0;
+  margin-top: calc(var(--present-gap) * 0.75) !important;
+  align-items: stretch;
+}
+
+.present-mode .present-slide-foundations .grid.md\:grid-cols-2 > div {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.present-mode .present-slide-foundations .present-figure {
+  flex: 1;
+  min-height: 0;
+}
+
+.present-mode .present-slide-foundations .present-figure > div {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+}
+
+.present-mode .present-slide-foundations > .max-w-3xl > p.text-xl {
+  display: none !important;
+}
+
+.present-mode .present-slide-foundations .present-figure--xl .present-img,
+.present-mode .present-slide-foundations .present-figure--lg .present-img {
+  max-height: min(var(--present-img-xl), calc(48dvh - 4.75rem)) !important;
+}
+
+.present-mode .present-slide-foundations .space-y-8 > * + * {
+  margin-top: 0 !important;
+}
+
+/* Library: image-first 60/40 split */
+.present-mode .present-slide-library--present {
+  display: grid;
+  grid-template-columns: 13fr 7fr;
+  gap: calc(var(--present-gap) * 1.1);
+  align-items: center;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.present-mode .present-slide-library-image {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.present-mode .present-slide-library-image .present-figure {
+  flex: 1;
+  min-height: 0;
+}
+
+.present-mode .present-slide-library-image .present-figure > div {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+}
+
+.present-mode .present-slide-library-image .present-figure--hero .present-img,
+.present-mode .present-slide-library-image .present-figure--xl .present-img {
+  max-height: min(var(--present-img-hero), calc(64dvh - 4rem)) !important;
+  width: 100%;
+}
+
+.present-mode .present-slide-library-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--present-gap) * 0.65);
+}
+
+.present-mode .present-slide-library-text h2 {
+  margin-bottom: 0 !important;
+  font-size: clamp(0.8rem, 1.55vh, 0.95rem) !important;
+}
+
+.present-mode .present-slide-library-text h3 {
+  margin-bottom: 0 !important;
+  font-size: clamp(1.35rem, 3.1vh, 2rem) !important;
+  line-height: 1.14 !important;
+}
+
+.present-mode .present-slide-library-list {
+  list-style: none;
+  padding: 0;
+  margin: calc(var(--present-gap) * 0.35) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--present-gap) * 0.7);
+}
+
+.present-mode .present-slide-library-list li {
+  position: relative;
+  padding-left: 1.15rem;
+  font-size: clamp(0.92rem, 1.9vh, 1.08rem) !important;
+  line-height: 1.4 !important;
+  color: rgb(212 212 216);
+}
+
+.present-mode .present-slide-library-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 9999px;
+  background: rgb(96 165 250);
+}
+
+/* Storybook: header + screenshot + pillars */
+.present-mode .present-slide-storybook {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  gap: calc(var(--present-gap) * 0.45);
+}
+
+.present-mode .present-slide-storybook-image {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.present-mode .present-slide-storybook-image .present-figure {
+  flex: 1;
+  min-height: 0;
+}
+
+.present-mode .present-slide-storybook-image .present-figure > div {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.present-mode .present-slide-storybook-image .present-figure--hero .present-img {
+  max-height: min(var(--present-img-hero), calc(46dvh - 3rem)) !important;
+  width: 100%;
+}
+
+.present-mode .present-slide-storybook-pillars {
+  flex-shrink: 0;
+}
+
+.present-mode .present-slide-storybook-pillars h4 {
+  font-size: clamp(0.82rem, 1.65vh, 0.95rem) !important;
+  margin-bottom: 0.15rem !important;
+}
+
+/* Architecture: compact header + balanced image pair */
+.present-mode .present-slide-architecture--present {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  gap: calc(var(--present-gap) * 0.45);
+}
+
+.present-mode .present-slide-architecture-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.present-mode .present-slide-architecture-header h2 {
+  margin-bottom: 0 !important;
+  font-size: clamp(0.8rem, 1.55vh, 0.95rem) !important;
+}
+
+.present-mode .present-slide-architecture-header h3 {
+  margin-bottom: 0 !important;
+  font-size: clamp(1.45rem, 3.4vh, 2.15rem) !important;
+  line-height: 1.12 !important;
+}
+
+.present-mode .present-slide-architecture-tagline {
+  flex-shrink: 0;
+  font-size: clamp(0.92rem, 1.85vh, 1.08rem) !important;
+  line-height: 1.35 !important;
+  margin: 0 !important;
+}
+
+.present-mode .present-slide-architecture-grid {
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: 1fr 1fr !important;
+  gap: calc(var(--present-gap) * 1.1) !important;
+  align-items: stretch !important;
+}
+
+.present-mode .present-slide-architecture-item {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.present-mode .present-slide-architecture-item .present-figure {
+  flex: 1;
+  min-height: 0;
+}
+
+.present-mode .present-slide-architecture-item .present-figure > div {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+}
+
+.present-mode .present-slide-architecture-tagline {
+  display: none !important;
+}
+
+.present-mode .present-slide-architecture-item .present-figure--xl .present-img {
+  max-height: min(var(--present-img-xl), calc(44dvh - 5rem)) !important;
+}
+
+.present-mode .present-slide-architecture-label {
+  flex-shrink: 0;
+  font-size: clamp(0.78rem, 1.5vh, 0.9rem);
+  color: rgb(161 161 170);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* Legacy selectors kept for safety */
+.present-mode .present-slide-architecture--present .grid.grid-cols-2 {
+  gap: calc(var(--present-gap) * 1.1) !important;
+}
+
+.present-mode .present-slide-architecture--present .present-figure--lg .present-img {
+  max-height: min(var(--present-img-xl), calc(52dvh - 3.5rem)) !important;
+}
+
+/* Governance: image + horizontal cards */
+.present-mode .present-slide-governance {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.present-mode .present-slide-governance .grid.md\:grid-cols-2 {
+  flex: 1;
+  min-height: 0;
+  align-items: start;
+  grid-template-columns: 1.25fr 0.75fr !important;
+}
+
+.present-mode .present-slide-governance-header {
+  margin-bottom: calc(var(--present-gap) * 0.75) !important;
+}
+
+.present-mode .present-slide-governance > .max-w-3xl > p,
+.present-mode .present-slide-governance-header > p {
+  display: none !important;
+}
+
+.present-mode .present-slide-governance .present-figure--xl .present-img,
+.present-mode .present-slide-governance .present-figure--lg .present-img {
+  max-height: min(var(--present-img-xl), calc(52dvh - 5rem)) !important;
+}
+
+.present-mode .present-slide-governance-cards {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: calc(var(--present-gap) * 0.45) !important;
+}
+
+.present-mode .present-slide-governance-cards > div {
+  padding: calc(var(--present-gap) * 0.65) !important;
+}
+
+.present-mode .present-slide-governance-cards h4 {
+  font-size: clamp(0.85rem, 1.65vh, 0.98rem) !important;
+  margin-bottom: 0.2rem !important;
+}
+
+.present-mode .present-slide-governance-cards p {
+  font-size: clamp(0.78rem, 1.55vh, 0.9rem) !important;
+  line-height: 1.35 !important;
+  display: block !important;
+}
+
+/* Outcomes */
+.present-mode .present-slide-outcomes {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  justify-content: space-between;
+  gap: calc(var(--present-gap) * 0.85);
+}
+
+.present-mode .present-slide-outcomes .grid.grid-cols-2 {
+  flex: 1;
+  min-height: 0;
+  align-content: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: var(--present-gap) !important;
+}
+
+.present-mode .present-slide-outcomes-summary p {
+  font-size: clamp(0.88rem, 1.8vh, 1.02rem) !important;
+  line-height: 1.45 !important;
+  margin: 0 !important;
+}
+
+.present-mode .present-slide-outcomes .text-3xl,
+.present-mode .present-slide-outcomes .md\:text-4xl {
+  font-size: clamp(1.35rem, 3.2vh, 2rem) !important;
+}
+
+.present-mode .present-slide-outcomes .p-8.bg-zinc-900\/50 {
+  padding: calc(var(--present-gap) * 1.35) !important;
+  min-height: 5.5rem;
+  justify-content: center;
+}
+
+/* Reflection */
+.present-mode .present-slide-reflection {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  min-height: 0;
+}
+
+.present-mode .present-slide-reflection .max-w-4xl {
+  max-width: none !important;
+  width: 100% !important;
+  padding: calc(var(--present-gap) * 2.25) !important;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.present-mode .present-slide-reflection h3 {
+  font-size: clamp(1.15rem, 2.6vh, 1.45rem) !important;
+  line-height: 1.45 !important;
+  margin-bottom: calc(var(--present-gap) * 1.25) !important;
+}
+
+.present-mode .present-slide-reflection ul.grid li {
+  font-size: clamp(0.88rem, 1.75vh, 1.02rem) !important;
+}
+
+.present-mode .present-slide-reflection .absolute.top-0.right-0 {
+  display: none !important;
+}
+
+.present-mode section .hover\:rotate-0,
+.present-mode section .rotate-2 {
+  transform: none !important;
+}
+
+.present-mode section .lg\:-mt-12 {
+  margin-top: 0 !important;
+}
+
+.present-mode section figcaption:not(.present-figure-caption) {
+  display: none !important;
+}
+
+.present-mode section .blur-3xl.-z-10,
+.present-mode section .absolute.-inset-4 {
+  display: none !important;
+}
+
+/* --- Image-first present layouts (Zoom-readable graphics) --- */
+
+.present-mode .present-compact-header h3 {
+  font-size: clamp(1.05rem, 2.2vh, 1.45rem) !important;
+  line-height: 1.08 !important;
+}
+
+.present-mode .present-compact-header h2 {
+  font-size: clamp(0.68rem, 1.25vh, 0.82rem) !important;
+  margin-bottom: 0.05rem !important;
+}
+
+.present-mode .present-slide--image {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: calc(var(--present-gap) * 0.25);
+}
+
+/* Shared fill figure */
+.present-mode .present-figure--fill {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0;
+}
+
+.present-mode .present-figure-frame {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(24, 24, 27, 0.35);
+  padding: 2px;
+}
+
+.present-mode .present-figure--fill .present-img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  border-radius: 0.3rem;
+}
+
+.present-mode .present-figure--fill .present-figure-caption {
+  flex-shrink: 0;
+  text-align: center;
+  margin: 0 !important;
+  font-size: clamp(0.65rem, 1.2vh, 0.78rem) !important;
+  line-height: 1.25 !important;
+}
+
+/* Single-image slide */
+.present-mode .present-img-first__stage {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dual-image slide */
+.present-mode .present-img-pair__stage {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--present-gap) * 0.5);
+}
+
+.present-mode .present-img-pair__stage .present-figure--fill {
+  min-width: 0;
+  height: 100%;
+}
+
+/* Hero image-dominant */
+.present-mode .present-hero-img__bar {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(var(--present-gap) * 0.55);
+  padding-bottom: calc(var(--present-gap) * 0.45);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.present-mode .present-hero-img__intro {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.present-mode .present-hero-img__badge {
+  font-size: clamp(0.68rem, 1.25vh, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(96 165 250);
+}
+
+.present-mode .present-hero-img__title {
+  font-size: clamp(1.45rem, 3.2vh, 2.15rem) !important;
+  font-weight: 600;
+  line-height: 1.06;
+  color: white;
+  margin: 0;
+}
+
+.present-mode .present-hero-img__subtitle {
+  font-size: clamp(0.82rem, 1.65vh, 0.98rem);
+  line-height: 1.35;
+  color: rgb(161 161 170);
+  margin: 0;
+  max-width: 42rem;
+}
+
+.present-mode .present-hero-img__meta-grid {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--present-gap) * 0.85);
+  margin: 0;
+  max-width: 32rem;
+}
+
+.present-mode .present-hero-img__meta-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.present-mode .present-hero-img__meta-grid dt {
+  font-size: clamp(0.58rem, 1.05vh, 0.68rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(113 113 122);
+}
+
+.present-mode .present-hero-img__meta-grid dd {
+  font-size: clamp(0.75rem, 1.45vh, 0.88rem);
+  font-weight: 500;
+  color: rgb(228 228 231);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.present-mode .present-hero-img__stage {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Text present layouts — big type, simple stacks */
+
+.present-mode .present-slide--text {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: clamp(0.85rem, 2.2vh, 1.5rem);
+  justify-content: center;
+}
+
+.present-mode .present-text-header {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.present-mode .present-text-header--center {
+  text-align: center;
+  align-items: center;
+}
+
+.present-mode .present-text-header h2 {
+  margin: 0 !important;
+  font-size: clamp(0.95rem, 1.9vh, 1.15rem) !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+  color: rgb(96 165 250);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 400;
+}
+
+.present-mode .present-text-header h3 {
+  margin: 0 !important;
+  font-size: clamp(2rem, 5vh, 3.25rem) !important;
+  line-height: 1.08 !important;
+  font-weight: 600;
+  color: rgb(250 250 250);
+}
+
+.present-mode .present-text-lead {
+  margin: 0 !important;
+  font-size: clamp(1.35rem, 3vh, 1.85rem) !important;
+  line-height: 1.4 !important;
+  color: rgb(212 212 216);
+  max-width: 52rem;
+}
+
+.present-mode .present-text-lead--center {
+  text-align: center;
+  max-width: none;
+}
+
+.present-mode .present-text-kicker {
+  flex-shrink: 0;
+  margin: 0 !important;
+  font-size: clamp(1.25rem, 2.75vh, 1.65rem) !important;
+  line-height: 1.35 !important;
+  color: rgb(161 161 170);
+  max-width: 48rem;
+}
+
+.present-mode .present-text-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.65rem, 1.6vh, 1rem);
+}
+
+.present-mode .present-text-list--2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.8vh, 1.15rem) clamp(1.5rem, 3vw, 2.5rem);
+  align-content: start;
+}
+
+.present-mode .present-text-list li {
+  font-size: clamp(1.15rem, 2.5vh, 1.45rem) !important;
+  line-height: 1.4 !important;
+  color: rgb(212 212 216);
+  min-width: 0;
+}
+
+.present-mode .present-text-list li strong {
+  display: block;
+  font-weight: 600;
+  color: rgb(250 250 250);
+  margin-bottom: 0.15rem;
+}
+
+.present-mode .present-text-list li span {
+  display: block;
+  color: rgb(161 161 170);
+}
+
+.present-mode .present-text-list li::before {
+  content: '•';
+  color: rgb(59 130 246);
+  font-weight: 700;
+  margin-right: 0.55rem;
+}
+
+.present-mode .present-text-list li:has(strong)::before {
+  display: none;
+}
+
+.present-mode .present-text-list li:has(strong) {
+  padding-left: 0;
+}
+
+.present-mode .present-text-quote {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: clamp(1.45rem, 3.2vh, 2rem) !important;
+  font-weight: 500;
+  line-height: 1.42 !important;
+  color: rgb(244 244 245);
+}
+
+.present-mode .present-reflection-next h4 {
+  margin: 0 0 clamp(0.5rem, 1.2vh, 0.85rem) !important;
+  font-size: clamp(1.1rem, 2.3vh, 1.35rem) !important;
+  font-weight: 600;
+  color: rgb(250 250 250);
+}
+
+.present-mode .present-outcomes-present {
+  gap: clamp(1rem, 2.5vh, 1.75rem);
+}
+
+.present-mode .present-outcomes-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.8vh, 1.25rem);
+}
+
+.present-mode .present-outcomes-stat {
+  text-align: center;
+  padding: clamp(0.85rem, 2vh, 1.25rem);
+}
+
+.present-mode .present-outcomes-stat__metric {
+  font-size: clamp(1.75rem, 4vh, 2.75rem);
+  font-weight: 600;
+  color: rgb(250 250 250);
+  line-height: 1.1;
+  margin-bottom: 0.25rem;
+}
+
+.present-mode .present-outcomes-stat__label {
+  font-size: clamp(0.95rem, 1.9vh, 1.15rem);
+  color: rgb(161 161 170);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
+
